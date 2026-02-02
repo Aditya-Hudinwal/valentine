@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Changed to min-height to allow scrolling if images are tall */
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+            margin: 20px 0;
+        }
+
+        img {
+            width: 300px; /* Adjust size of images here */
+            height: auto;
+            border-radius: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            font-weight: bold;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #e91e63;
+            border: 2px solid #e91e63;
+            font-weight: bold;
+            position: relative; 
+        }
+
+        /* Hidden Success Message */
+        .hidden-message {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="proposal-content">
+            <img src="https://static.vecteezy.com/system/resources/previews/029/571/601/non_2x/cute-cat-face-free-png.png" alt="Cute Cat">
+            
+            <h1 id="question">Ankit will you be my valentine?</h1>
+            
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-content" class="hidden-message">
+            
+            <img src="https://static.vecteezy.com/system/resources/previews/029/571/601/non_2x/cute-cat-face-free-png.png" alt="Cute Cat">
+            
+            <h1>Ankit will you be my valentine? ❤️ <br> YAY! 🎉</h1>
+
+            <img src="https://media1.tenor.com/m/48FjnnFhAZ0AAAAC/glitter-throw.gif" alt="Glitter Throw">
+            
+        </div>
+
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalContent = document.getElementById('proposal-content');
+        const successContent = document.getElementById('success-content');
+
+        // Logic to make the 'No' button run away
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton); 
+
+        function moveButton() {
+            const containerRect = document.querySelector('.container').getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Allow button to move anywhere on screen
+            const i = Math.floor(Math.random() * (window.innerWidth - btnRect.width));
+            const j = Math.floor(Math.random() * (window.innerHeight - btnRect.height));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = i + 'px';
+            noBtn.style.top = j + 'px';
+        }
+
+        // Logic for clicking 'Yes'
+        yesBtn.addEventListener('click', () => {
+            proposalContent.style.display = 'none'; // Hide Page 1
+            successContent.style.display = 'flex';  // Show Page 2 (with both images)
+        });
+    </script>
+</body>
+</html>
